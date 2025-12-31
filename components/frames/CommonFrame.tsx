@@ -1,7 +1,8 @@
+
 import React from 'react';
 import { CardData, CardType } from '../../types';
 import { getTypeTheme } from '../../utils/cardHelpers';
-import { Box, Leaf, Scroll, Zap } from 'lucide-react';
+import { Box, Leaf, Cpu } from 'lucide-react';
 
 interface FrameProps {
   data: CardData;
@@ -9,14 +10,78 @@ interface FrameProps {
 
 const CommonFrame: React.FC<FrameProps> = ({ data }) => {
   const theme = getTypeTheme(data.type);
-  
-  // Determine Layout Variant based on Type
-  const isNature = [CardType.NATURE, CardType.EARTH, CardType.WATER].includes(data.type);
-  const isArcane = [CardType.ARCANE, CardType.COSMIC, CardType.LIGHT, CardType.DARK, CardType.DRAGON, CardType.FIRE].includes(data.type);
-  const isTech = [CardType.CYBER, CardType.ELECTRIC].includes(data.type);
+  const variant = data.frameVariant || 'Auto';
 
-  // --- VARIANT 1: TECH / INDUSTRIAL (Cyber, Electric) ---
-  if (isTech) {
+  // Logic to determine variant if Auto
+  let activeVariant = variant;
+  if (activeVariant === 'Auto') {
+    if ([CardType.CYBER, CardType.ELECTRIC].includes(data.type)) {
+      activeVariant = 'Retro'; // Switch Cyber to Retro for fun variance
+    } else if ([CardType.NATURE, CardType.EARTH, CardType.WATER].includes(data.type)) {
+      activeVariant = 'Nature';
+    } else if ([CardType.ARCANE, CardType.COSMIC, CardType.FIRE, CardType.DRAGON].includes(data.type)) {
+      activeVariant = 'Magical';
+    } else {
+      activeVariant = 'Standard';
+    }
+  }
+
+  // --- VARIANT: RETRO (Pixel/8-bit) ---
+  if (activeVariant === 'Retro') {
+    return (
+      <>
+        {/* Pixel Art Border Simulation */}
+        <div className="absolute inset-0 border-[6px] border-neutral-900 rounded-none" />
+        <div className="absolute inset-[6px] border-[4px] border-white/20 rounded-none" />
+        
+        {/* Pixel Corners */}
+        <div className="absolute top-0 left-0 w-4 h-4 bg-neutral-900" />
+        <div className="absolute top-1 left-1 w-2 h-2 bg-white/40" />
+        
+        <div className="absolute top-0 right-0 w-4 h-4 bg-neutral-900" />
+        <div className="absolute top-1 right-1 w-2 h-2 bg-white/40" />
+
+        <div className="absolute bottom-0 left-0 w-4 h-4 bg-neutral-900" />
+        <div className="absolute bottom-1 left-1 w-2 h-2 bg-white/40" />
+
+        <div className="absolute bottom-0 right-0 w-4 h-4 bg-neutral-900" />
+        <div className="absolute bottom-1 right-1 w-2 h-2 bg-white/40" />
+
+        {/* Scanlines */}
+        <div className="absolute inset-0 bg-[linear-gradient(transparent_50%,rgba(0,0,0,0.2)_50%)] bg-[length:100%_4px] pointer-events-none opacity-50" />
+
+        {/* Footer Text */}
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-neutral-900 px-4 py-2 border-2 border-white/20 shadow-[4px_4px_0_rgba(0,0,0,0.5)]">
+           <span className={`text-xs font-mono font-bold ${theme.text} uppercase`}>LVL.1 {data.type}</span>
+        </div>
+      </>
+    );
+  }
+
+  // --- VARIANT: STANDARD (Clean, minimal) ---
+  if (activeVariant === 'Standard') {
+    return (
+      <>
+        {/* Clean Outer Border */}
+        <div className="absolute inset-0 border-[10px] border-neutral-800 rounded-xl" />
+        <div className="absolute inset-[10px] border border-white/20 rounded-lg opacity-40" />
+        
+        {/* Simple Corner Accents */}
+        <div className="absolute top-2 left-2 w-4 h-4 border-t border-l border-white/30 rounded-tl-lg" />
+        <div className="absolute top-2 right-2 w-4 h-4 border-t border-r border-white/30 rounded-tr-lg" />
+        <div className="absolute bottom-2 left-2 w-4 h-4 border-b border-l border-white/30 rounded-bl-lg" />
+        <div className="absolute bottom-2 right-2 w-4 h-4 border-b border-r border-white/30 rounded-br-lg" />
+
+        {/* Footer Type Label */}
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-neutral-900/80 px-6 py-1 rounded-full border border-neutral-700">
+           <span className={`text-[10px] font-bold ${theme.text} uppercase tracking-widest`}>{data.type}</span>
+        </div>
+      </>
+    );
+  }
+
+  // --- VARIANT: INDUSTRIAL (Tech) ---
+  if (activeVariant === 'Industrial') {
     return (
       <>
         {/* Outer reinforced frame */}
@@ -54,8 +119,8 @@ const CommonFrame: React.FC<FrameProps> = ({ data }) => {
     );
   }
 
-  // --- VARIANT 2: RUSTIC / NATURAL (Nature, Earth, Water) ---
-  if (isNature) {
+  // --- VARIANT: NATURE (Rustic) ---
+  if (activeVariant === 'Nature') {
     return (
       <>
         {/* Wood/Stone Texture Border */}
@@ -81,7 +146,7 @@ const CommonFrame: React.FC<FrameProps> = ({ data }) => {
     );
   }
 
-  // --- VARIANT 3: MINIMAL ARCANE (Fire, Arcane, etc) ---
+  // --- VARIANT: MAGICAL (Arcane default) ---
   return (
     <>
       {/* Simple Runic Border */}

@@ -1,3 +1,4 @@
+
 import React, { useEffect, useRef } from 'react';
 import { CardData, Rarity } from '../types';
 import { Sparkles } from 'lucide-react';
@@ -42,7 +43,7 @@ const CardFront: React.FC<CardFrontProps> = ({ data, foilStyle, glareStyle, mask
       case Rarity.LEGENDARY:
         return <LegendaryFrame data={data} />;
       case Rarity.SECRET:
-        return <SecretFrame />;
+        return <SecretFrame data={data} />;
       default:
         return <CommonFrame data={data} />;
     }

@@ -1,7 +1,55 @@
-import React from 'react';
-import { AlertTriangle, Fingerprint } from 'lucide-react';
 
-const SecretFrame: React.FC = () => {
+import React from 'react';
+import { CardData, CardType } from '../../types';
+import { AlertTriangle, Fingerprint, FileWarning, EyeOff } from 'lucide-react';
+
+interface FrameProps {
+  data?: CardData; // Optional to support existing calls if any
+}
+
+const SecretFrame: React.FC<FrameProps> = ({ data }) => {
+  const variant = data?.frameVariant || 'Auto';
+
+  let activeVariant = variant;
+  if (activeVariant === 'Auto') {
+      if (data && [CardType.CYBER, CardType.ELECTRIC, CardType.DARK, CardType.COSMIC, CardType.ARCANE].includes(data.type)) {
+          activeVariant = 'Glitch';
+      } else {
+          activeVariant = 'Redacted';
+      }
+  }
+
+  // --- VARIANT: REDACTED (Dossier style) ---
+  if (activeVariant === 'Redacted') {
+    return (
+      <>
+        {/* Paper/File Texture */}
+        <div className="absolute inset-2 bg-yellow-100/5 border border-yellow-200/20 rounded-sm opacity-50" />
+        
+        {/* Blackout Bars */}
+        <div className="absolute top-10 left-6 w-32 h-4 bg-black/90 rotate-[-2deg]" />
+        <div className="absolute top-20 right-6 w-24 h-4 bg-black/90 rotate-[1deg]" />
+        <div className="absolute bottom-16 left-1/2 -translate-x-1/2 w-48 h-6 bg-black/90" />
+        
+        {/* Stamp */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 border-4 border-red-600 p-2 -rotate-12 opacity-80 mix-blend-multiply bg-red-900/10 backdrop-blur-sm">
+           <span className="text-xl font-black text-red-600 tracking-widest">CONFIDENTIAL</span>
+        </div>
+
+        {/* Icons */}
+        <div className="absolute top-4 right-4 text-red-500/50">
+           <EyeOff size={24} />
+        </div>
+        
+        {/* Footer Warning */}
+        <div className="absolute bottom-4 left-0 right-0 text-center">
+            <span className="text-[9px] font-mono text-red-400">UNAUTHORIZED ACCESS IS PROHIBITED</span>
+        </div>
+      </>
+    );
+  }
+
+  // --- VARIANT: GLITCH (Default) ---
   return (
     <>
          {/* Main Glitch Container */}

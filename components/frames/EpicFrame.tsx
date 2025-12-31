@@ -1,7 +1,8 @@
+
 import React from 'react';
 import { CardData, CardType } from '../../types';
 import { getTypeTheme } from '../../utils/cardHelpers';
-import { Disc, Sparkles, Zap, Aperture } from 'lucide-react';
+import { Disc, Sparkles, Zap, Aperture, Ghost, Skull, CloudLightning } from 'lucide-react';
 
 interface FrameProps {
   data: CardData;
@@ -9,11 +10,118 @@ interface FrameProps {
 
 const EpicFrame: React.FC<FrameProps> = ({ data }) => {
   const theme = getTypeTheme(data.type);
-  const isDivine = [CardType.LIGHT, CardType.COSMIC].includes(data.type);
-  const isDark = [CardType.DARK, CardType.ARCANE, CardType.DRAGON].includes(data.type);
+  const variant = data.frameVariant || 'Auto';
 
-  // --- VARIANT 1: DIVINE / COSMIC (Light, Cosmic) ---
-  if (isDivine) {
+  let activeVariant = variant;
+  if (activeVariant === 'Auto') {
+    if ([CardType.CYBER, CardType.ELECTRIC].includes(data.type)) {
+      activeVariant = 'Neon';
+    } else if ([CardType.DARK, CardType.DRAGON].includes(data.type)) {
+      activeVariant = 'Gothic';
+    } else if ([CardType.LIGHT, CardType.COSMIC].includes(data.type)) {
+      activeVariant = 'Divine';
+    } else if (data.type === CardType.FIRE) {
+        activeVariant = 'Nightmare';
+    } else {
+      activeVariant = 'Organic';
+    }
+  }
+
+  // --- VARIANT: NEON (Cyberpunk) ---
+  if (activeVariant === 'Neon') {
+      return (
+        <>
+           {/* Outer Glow Box */}
+           <div className={`absolute inset-[8px] border-2 ${theme.border} rounded-lg shadow-[0_0_20px_currentColor] opacity-80`} />
+           
+           {/* Inner Neon Tubes */}
+           <div className="absolute inset-[16px] pointer-events-none">
+               <div className={`absolute top-0 left-0 w-full h-[2px] ${theme.accent} shadow-[0_0_10px_white]`} />
+               <div className={`absolute bottom-0 left-0 w-full h-[2px] ${theme.accent} shadow-[0_0_10px_white]`} />
+               <div className={`absolute left-0 top-0 h-full w-[2px] ${theme.accent} shadow-[0_0_10px_white]`} />
+               <div className={`absolute right-0 top-0 h-full w-[2px] ${theme.accent} shadow-[0_0_10px_white]`} />
+           </div>
+
+           {/* Japanese Text / Barcode decoration */}
+           <div className="absolute top-4 right-4 flex flex-col items-end gap-1 opacity-80">
+               <div className={`w-12 h-1 ${theme.accent}`} />
+               <div className={`w-8 h-1 ${theme.accent}`} />
+               <div className={`w-10 h-1 ${theme.accent}`} />
+           </div>
+           
+           <div className="absolute bottom-6 left-6">
+                <Zap size={24} className={`${theme.text} drop-shadow-[0_0_5px_rgba(255,255,255,0.8)]`} />
+           </div>
+
+           {/* Label */}
+           <div className="absolute bottom-8 right-6 bg-black/80 px-2 border border-white/40">
+               <span className={`text-xs font-mono text-white`}>SYS.OVERLOAD</span>
+           </div>
+        </>
+      );
+  }
+
+  // --- VARIANT: GOTHIC (Dark Fantasy) ---
+  if (activeVariant === 'Gothic') {
+      return (
+          <>
+             {/* Ornate Ironwork Pattern */}
+             <div className="absolute inset-0 border-[16px] border-neutral-950 rounded-xl" />
+             <div className="absolute inset-[16px] border border-stone-600 opacity-50" />
+             
+             {/* Spikes */}
+             <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-b-[20px] border-b-neutral-900" />
+             <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-t-[20px] border-t-neutral-900" />
+
+             {/* Corner Skulls/Ornaments */}
+             <div className="absolute top-2 left-2 text-stone-500"><Skull size={18} /></div>
+             <div className="absolute top-2 right-2 text-stone-500"><Skull size={18} /></div>
+             
+             {/* Red Accent Gems */}
+             <div className="absolute top-1/2 left-1 -translate-y-1/2 w-2 h-2 bg-red-900 rounded-full border border-red-700 shadow-[0_0_5px_red]" />
+             <div className="absolute top-1/2 right-1 -translate-y-1/2 w-2 h-2 bg-red-900 rounded-full border border-red-700 shadow-[0_0_5px_red]" />
+
+             {/* Footer Scroll */}
+             <div className="absolute bottom-6 left-1/2 -translate-x-1/2 w-32 h-8 bg-stone-900 flex items-center justify-center border border-stone-700 rounded-sm">
+                 <span className="text-[10px] font-serif text-stone-400 tracking-widest">FORSAKEN</span>
+             </div>
+          </>
+      );
+  }
+
+  // --- VARIANT: NIGHTMARE (Dark/Spiky) ---
+  if (activeVariant === 'Nightmare') {
+    return (
+      <>
+        {/* Jagged Border */}
+        <div className={`absolute inset-0 border-[3px] border-neutral-900 rounded-xl overflow-hidden`}>
+           {/* Top Jagged Shape */}
+           <div className={`absolute top-0 left-0 right-0 h-16 bg-gradient-to-b ${theme.gradient} opacity-80`} 
+                style={{ clipPath: 'polygon(0 0, 100% 0, 100% 40%, 80% 100%, 60% 40%, 40% 90%, 20% 40%, 0 80%)' }} />
+           
+           {/* Bottom Jagged Shape */}
+           <div className={`absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t ${theme.gradient} opacity-80`} 
+                style={{ clipPath: 'polygon(0 100%, 100% 100%, 100% 60%, 80% 20%, 60% 60%, 40% 10%, 20% 60%, 0 20%)' }} />
+        </div>
+
+        {/* Inner glow */}
+        <div className={`absolute inset-4 border border-dashed ${theme.border} opacity-50 rounded-lg`} />
+        
+        {/* Floating Icons */}
+        <div className="absolute top-4 left-4 opacity-70 animate-pulse">
+            <Ghost size={20} className={theme.text} />
+        </div>
+
+        {/* Footer */}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2">
+             <span className={`text-sm font-['Rajdhani'] font-bold ${theme.text} tracking-[0.4em] uppercase drop-shadow-[0_0_5px_rgba(0,0,0,1)]`}>Nightmare</span>
+        </div>
+      </>
+    );
+  }
+
+  // --- VARIANT: DIVINE (Cosmic) ---
+  if (activeVariant === 'Divine') {
      return (
        <>
          {/* Halo Effect */}
@@ -40,7 +148,7 @@ const EpicFrame: React.FC<FrameProps> = ({ data }) => {
      );
   }
 
-  // --- VARIANT 2: ARCANE / ORGANIC (Standard Epic) ---
+  // --- VARIANT: ORGANIC (Default) ---
   return (
     <>
        {/* Glowing inset border */}

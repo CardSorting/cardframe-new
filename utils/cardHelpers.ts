@@ -1,3 +1,4 @@
+
 import { Rarity, CardType } from '../types';
 
 export const getRarityColor = (rarity: Rarity) => {
@@ -8,6 +9,23 @@ export const getRarityColor = (rarity: Rarity) => {
     case Rarity.LEGENDARY: return 'border-amber-400 text-amber-400';
     case Rarity.SECRET: return 'border-rose-500 text-rose-500';
     default: return 'border-gray-500';
+  }
+};
+
+export const getFrameVariants = (rarity: Rarity): string[] => {
+  switch (rarity) {
+    case Rarity.COMMON:
+      return ['Auto', 'Standard', 'Industrial', 'Nature', 'Magical', 'Retro'];
+    case Rarity.RARE:
+      return ['Auto', 'Tech', 'Elemental', 'Geometric', 'Arcane', 'Crystalline'];
+    case Rarity.EPIC:
+      return ['Auto', 'Organic', 'Divine', 'Nightmare', 'Neon', 'Gothic'];
+    case Rarity.LEGENDARY:
+      return ['Auto', 'Royal', 'Draconic', 'Celestial', 'Mythic', 'Quantum'];
+    case Rarity.SECRET:
+      return ['Auto', 'Glitch', 'Redacted'];
+    default:
+      return ['Auto'];
   }
 };
 

@@ -1,6 +1,8 @@
+
 import React from 'react';
 import { CardData, CardType, HoloSettings, Rarity } from '../types';
 import { Upload, Sliders, Palette, Eye, Image as ImageIcon, FileJson, Camera, Film } from 'lucide-react';
+import { getFrameVariants } from '../utils/cardHelpers';
 
 interface ControlsProps {
   data: CardData;
@@ -27,6 +29,9 @@ const Controls: React.FC<ControlsProps> = ({
   onOpenJson,
   onSaveImage
 }) => {
+  
+  const frameVariants = getFrameVariants(data.rarity);
+
   return (
     <div className="w-full h-full overflow-y-auto p-6 space-y-8 bg-neutral-900/50 backdrop-blur-sm border-l border-white/10">
       
@@ -136,15 +141,32 @@ const Controls: React.FC<ControlsProps> = ({
                     {Object.values(CardType).map(t => <option key={t} value={t}>{t}</option>)}
                 </select>
             </div>
-            <div>
-                <label className="block text-xs text-gray-500 mb-1">Frame Style (Rarity)</label>
-                <select 
-                    value={data.rarity}
-                    onChange={(e) => onUpdateData('rarity', e.target.value)}
-                    className="w-full bg-black/40 border border-gray-700 rounded px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none text-white appearance-none"
-                >
-                    {Object.values(Rarity).map(r => <option key={r} value={r}>{r}</option>)}
-                </select>
+            
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                  <label className="block text-xs text-gray-500 mb-1">Rarity Class</label>
+                  <select 
+                      value={data.rarity}
+                      onChange={(e) => {
+                        onUpdateData('rarity', e.target.value);
+                        onUpdateData('frameVariant', 'Auto'); // Reset variant on rarity change
+                      }}
+                      className="w-full bg-black/40 border border-gray-700 rounded px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none text-white appearance-none"
+                  >
+                      {Object.values(Rarity).map(r => <option key={r} value={r}>{r}</option>)}
+                  </select>
+              </div>
+              
+              <div>
+                  <label className="block text-xs text-gray-500 mb-1">Frame Style</label>
+                  <select 
+                      value={data.frameVariant || 'Auto'}
+                      onChange={(e) => onUpdateData('frameVariant', e.target.value)}
+                      className="w-full bg-black/40 border border-gray-700 rounded px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none text-white appearance-none"
+                  >
+                      {frameVariants.map(v => <option key={v} value={v}>{v}</option>)}
+                  </select>
+              </div>
             </div>
         </div>
       </div>

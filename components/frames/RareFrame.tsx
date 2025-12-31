@@ -1,7 +1,8 @@
+
 import React from 'react';
 import { CardData, CardType } from '../../types';
 import { getTypeTheme } from '../../utils/cardHelpers';
-import { Crosshair, Activity, Hexagon, Zap, Shield } from 'lucide-react';
+import { Crosshair, Activity, Shield, Triangle, Hexagon, Component } from 'lucide-react';
 
 interface FrameProps {
   data: CardData;
@@ -9,10 +10,114 @@ interface FrameProps {
 
 const RareFrame: React.FC<FrameProps> = ({ data }) => {
   const theme = getTypeTheme(data.type);
-  const isElemental = [CardType.FIRE, CardType.WATER, CardType.EARTH, CardType.NATURE, CardType.ELECTRIC].includes(data.type);
+  const variant = data.frameVariant || 'Auto';
 
-  // --- VARIANT 1: ELEMENTAL SHIELD (Fire, Water, Earth, etc) ---
-  if (isElemental) {
+  let activeVariant = variant;
+  if (activeVariant === 'Auto') {
+    if ([CardType.CYBER, CardType.ELECTRIC].includes(data.type)) {
+      activeVariant = 'Tech';
+    } else if ([CardType.ARCANE, CardType.DARK, CardType.DRAGON].includes(data.type)) {
+      activeVariant = 'Arcane';
+    } else if ([CardType.COSMIC, CardType.LIGHT].includes(data.type)) {
+        activeVariant = 'Crystalline';
+    } else if (data.type === CardType.EARTH) {
+        activeVariant = 'Geometric';
+    } else {
+      activeVariant = 'Elemental';
+    }
+  }
+
+  // --- VARIANT: ARCANE (Magic Circle) ---
+  if (activeVariant === 'Arcane') {
+    return (
+      <>
+         {/* Rotating Magic Circle Background */}
+         <div className="absolute inset-0 flex items-center justify-center opacity-30 pointer-events-none overflow-hidden rounded-xl">
+             <div className={`w-[400px] h-[400px] border border-dashed ${theme.border} rounded-full animate-[spin_20s_linear_infinite] opacity-50`} />
+             <div className={`absolute w-[350px] h-[350px] border ${theme.border} rounded-full animate-[spin_15s_linear_infinite_reverse] opacity-30`} />
+         </div>
+
+         {/* Corner Runes */}
+         <div className="absolute inset-2 border border-white/10 rounded-lg">
+             <div className="absolute top-0 left-0 p-2"><Component size={16} className={theme.text} /></div>
+             <div className="absolute top-0 right-0 p-2"><Component size={16} className={`${theme.text} rotate-90`} /></div>
+             <div className="absolute bottom-0 left-0 p-2"><Component size={16} className={`${theme.text} -rotate-90`} /></div>
+             <div className="absolute bottom-0 right-0 p-2"><Component size={16} className={`${theme.text} rotate-180`} /></div>
+         </div>
+
+         {/* Glowing Header */}
+         <div className="absolute top-4 left-1/2 -translate-x-1/2 w-32 h-[1px] bg-gradient-to-r from-transparent via-white to-transparent opacity-50" />
+         
+         {/* Footer Sigil */}
+         <div className="absolute bottom-6 left-1/2 -translate-x-1/2">
+             <div className={`w-8 h-8 rounded-full border-2 ${theme.border} flex items-center justify-center bg-black/50 backdrop-blur-sm`}>
+                 <div className={`w-4 h-4 ${theme.accent} rotate-45 opacity-80`} />
+             </div>
+         </div>
+      </>
+    );
+  }
+
+  // --- VARIANT: CRYSTALLINE (Fractal) ---
+  if (activeVariant === 'Crystalline') {
+      return (
+          <>
+            {/* Shard Overlay */}
+            <div className="absolute inset-0 opacity-40 pointer-events-none" 
+                 style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 40%, rgba(255,255,255,0.1) 60%)' }} />
+            
+            {/* Angular Frame */}
+            <div className="absolute inset-0 pointer-events-none">
+                <div className={`absolute top-0 left-0 w-24 h-24 border-t-2 border-l-2 ${theme.border} opacity-60`} style={{ clipPath: 'polygon(0 0, 100% 0, 0 100%)'}} />
+                <div className={`absolute bottom-0 right-0 w-24 h-24 border-b-2 border-r-2 ${theme.border} opacity-60`} style={{ clipPath: 'polygon(100% 100%, 0 100%, 100% 0)'}} />
+            </div>
+
+            {/* Floating Shards */}
+            <div className="absolute top-1/4 right-0 w-2 h-12 bg-white/20 -skew-y-12 backdrop-blur-md" />
+            <div className="absolute bottom-1/4 left-0 w-2 h-12 bg-white/20 -skew-y-12 backdrop-blur-md" />
+
+            {/* Label */}
+            <div className="absolute bottom-8 left-6 bg-white/10 px-3 py-1 skew-x-[-10deg] border-l-2 border-white">
+                <span className="text-[10px] font-bold text-white uppercase tracking-widest">Prism</span>
+            </div>
+          </>
+      );
+  }
+
+  // --- VARIANT: GEOMETRIC (Sacred geometry) ---
+  if (activeVariant === 'Geometric') {
+    return (
+      <>
+        <div className={`absolute inset-0 border-[6px] ${theme.border} opacity-50 rounded-xl mix-blend-overlay`} />
+        
+        {/* Triangle Overlay Pattern */}
+        <div className="absolute inset-0 flex items-center justify-center opacity-20 pointer-events-none">
+          <div className={`w-[280px] h-[280px] border border-current rotate-45 ${theme.text}`} />
+          <div className={`absolute w-[200px] h-[200px] border border-current ${theme.text}`} />
+        </div>
+
+        {/* Corner Triangles */}
+        <div className="absolute top-2 left-1/2 -translate-x-1/2">
+           <Triangle size={16} className={`${theme.text} rotate-180 fill-current opacity-50`} />
+        </div>
+        <div className="absolute bottom-2 left-1/2 -translate-x-1/2">
+           <Triangle size={16} className={`${theme.text} fill-current opacity-50`} />
+        </div>
+
+        {/* Side Bars */}
+        <div className="absolute top-10 bottom-10 left-3 w-[1px] bg-white/20" />
+        <div className="absolute top-10 bottom-10 right-3 w-[1px] bg-white/20" />
+        
+        {/* Label */}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2">
+            <span className={`text-[10px] uppercase tracking-[0.4em] font-light text-white`}>Rare Geometry</span>
+        </div>
+      </>
+    );
+  }
+
+  // --- VARIANT: ELEMENTAL ---
+  if (activeVariant === 'Elemental') {
     return (
       <>
         {/* Elemental Noise Overlay */}
@@ -45,7 +150,7 @@ const RareFrame: React.FC<FrameProps> = ({ data }) => {
     );
   }
 
-  // --- VARIANT 2: TACTICAL HUD (Cyber, Cosmic, Dark, Light) ---
+  // --- VARIANT: TECH (Default) ---
   return (
     <>
       {/* Hex Grid Overlay (subtle) */}

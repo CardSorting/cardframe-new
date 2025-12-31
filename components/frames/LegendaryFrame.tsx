@@ -1,7 +1,8 @@
+
 import React from 'react';
 import { CardData, CardType } from '../../types';
 import { getTypeTheme } from '../../utils/cardHelpers';
-import { Crown, Gem, Flame, Sword } from 'lucide-react';
+import { Crown, Gem, Flame, Sword, Sun, Feather, Infinity } from 'lucide-react';
 
 interface FrameProps {
   data: CardData;
@@ -9,10 +10,120 @@ interface FrameProps {
 
 const LegendaryFrame: React.FC<FrameProps> = ({ data }) => {
   const theme = getTypeTheme(data.type);
-  const isDragon = data.type === CardType.DRAGON || data.type === CardType.FIRE;
+  const variant = data.frameVariant || 'Auto';
 
-  // --- VARIANT 1: DRACONIC / AGGRESSIVE (Dragon, Fire) ---
-  if (isDragon) {
+  let activeVariant = variant;
+  if (activeVariant === 'Auto') {
+    if ([CardType.LIGHT, CardType.NATURE].includes(data.type)) {
+      activeVariant = 'Mythic';
+    } else if ([CardType.CYBER, CardType.ELECTRIC, CardType.COSMIC].includes(data.type)) {
+      activeVariant = 'Quantum';
+    } else if ([CardType.DRAGON, CardType.FIRE, CardType.DARK].includes(data.type)) {
+      activeVariant = 'Draconic';
+    } else if (data.type === CardType.ARCANE) {
+        activeVariant = 'Celestial';
+    } else {
+      activeVariant = 'Royal';
+    }
+  }
+
+  // --- VARIANT: MYTHIC (High Fantasy) ---
+  if (activeVariant === 'Mythic') {
+      return (
+          <>
+             {/* Gold Filigree Border */}
+             <div className="absolute inset-0 border-[4px] border-yellow-500/50 rounded-xl" />
+             <div className="absolute inset-[4px] border-[2px] border-yellow-200/50 rounded-lg" />
+             
+             {/* Wing Motifs (SVG) */}
+             <div className="absolute -top-6 -left-6 text-yellow-400 drop-shadow-[0_0_10px_rgba(250,204,21,0.5)]">
+                 <Feather size={64} className="rotate-[-45deg]" />
+             </div>
+             <div className="absolute -top-6 -right-6 text-yellow-400 drop-shadow-[0_0_10px_rgba(250,204,21,0.5)]">
+                 <Feather size={64} className="rotate-[135deg] scale-x-[-1]" />
+             </div>
+
+             {/* Bottom Ornament */}
+             <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-48 h-12 bg-gradient-to-t from-yellow-900/80 to-transparent flex items-end justify-center pb-2">
+                 <div className="flex items-center gap-2">
+                     <div className="h-[1px] w-8 bg-yellow-400" />
+                     <span className="text-sm font-serif italic text-yellow-200 font-bold tracking-widest">MYTHOS</span>
+                     <div className="h-[1px] w-8 bg-yellow-400" />
+                 </div>
+             </div>
+          </>
+      );
+  }
+
+  // --- VARIANT: QUANTUM (Sci-fi Glitch) ---
+  if (activeVariant === 'Quantum') {
+      return (
+          <>
+             {/* Data Streams */}
+             <div className="absolute inset-0 border border-cyan-400/30 overflow-hidden rounded-xl">
+                 <div className="absolute top-0 left-10 w-[1px] h-full bg-cyan-500/20 animate-pulse" />
+                 <div className="absolute top-0 right-10 w-[1px] h-full bg-cyan-500/20 animate-pulse delay-75" />
+                 <div className="absolute top-10 left-0 w-full h-[1px] bg-purple-500/20 animate-pulse delay-150" />
+                 <div className="absolute bottom-10 left-0 w-full h-[1px] bg-purple-500/20 animate-pulse delay-300" />
+             </div>
+
+             {/* Corner Brackets */}
+             <div className="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-cyan-400" />
+             <div className="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-purple-400" />
+
+             {/* Center Icon */}
+             <div className="absolute top-4 left-1/2 -translate-x-1/2">
+                 <Infinity size={28} className="text-white drop-shadow-[0_0_10px_cyan]" />
+             </div>
+
+             {/* Glitch Label */}
+             <div className="absolute bottom-6 left-1/2 -translate-x-1/2 px-4 py-1 bg-black/60 border border-white/20 backdrop-blur-md skew-x-12">
+                 <span className="text-xs font-mono font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400 -skew-x-12 block">
+                     QUANTUM REALM
+                 </span>
+             </div>
+          </>
+      );
+  }
+
+  // --- VARIANT: CELESTIAL ---
+  if (activeVariant === 'Celestial') {
+    return (
+      <>
+        {/* Orbital Rings */}
+        <div className="absolute inset-4 rounded-full border border-white/20 opacity-50" />
+        <div className="absolute inset-10 rounded-full border border-white/10 opacity-30" />
+        
+        {/* Floating Planet Top */}
+        <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-32 h-32 bg-gradient-to-b from-indigo-500/20 to-transparent rounded-full blur-xl" />
+        
+        {/* Sun Icon */}
+        <div className="absolute top-4 left-1/2 -translate-x-1/2 text-white">
+           <Sun size={32} className="animate-spin-slow" />
+        </div>
+
+        {/* Side Arcs */}
+        <div className="absolute top-1/2 left-2 -translate-y-1/2 w-1 h-32 bg-white/20 rounded-full" />
+        <div className="absolute top-1/2 right-2 -translate-y-1/2 w-1 h-32 bg-white/20 rounded-full" />
+        
+        {/* Label */}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2">
+            <div className="flex flex-col items-center">
+                <div className="w-24 h-[1px] bg-gradient-to-r from-transparent via-white to-transparent mb-2" />
+                <span className="text-xs font-serif italic text-white/80">Celestial Legend</span>
+                <div className="w-24 h-[1px] bg-gradient-to-r from-transparent via-white to-transparent mt-2" />
+            </div>
+        </div>
+        
+        <style>{`
+          .animate-spin-slow { animation: spin 10s linear infinite; }
+        `}</style>
+      </>
+    );
+  }
+
+  // --- VARIANT: DRACONIC ---
+  if (activeVariant === 'Draconic') {
       return (
         <>
            {/* Scaled/Spiked Border Clip Path Effect (Simulated via divs) */}
@@ -53,7 +164,7 @@ const LegendaryFrame: React.FC<FrameProps> = ({ data }) => {
       );
   }
 
-  // --- VARIANT 2: ROYAL / DIVINE (Standard Legendary) ---
+  // --- VARIANT: ROYAL (Default) ---
   return (
     <>
        {/* Heavy Metallic Border */}
