@@ -15,13 +15,13 @@ export const getRarityColor = (rarity: Rarity) => {
 export const getFrameVariants = (rarity: Rarity): string[] => {
   switch (rarity) {
     case Rarity.COMMON:
-      return ['Auto', 'Standard', 'Industrial', 'Nature', 'Magical', 'Retro'];
+      return ['Auto', 'Standard', 'Industrial', 'Nature', 'Magical', 'Retro', 'Blueprint'];
     case Rarity.RARE:
-      return ['Auto', 'Tech', 'Elemental', 'Geometric', 'Arcane', 'Crystalline'];
+      return ['Auto', 'Tech', 'Elemental', 'Geometric', 'Arcane', 'Crystalline', 'Bio'];
     case Rarity.EPIC:
-      return ['Auto', 'Organic', 'Divine', 'Nightmare', 'Neon', 'Gothic'];
+      return ['Auto', 'Organic', 'Divine', 'Nightmare', 'Neon', 'Gothic', 'Steampunk'];
     case Rarity.LEGENDARY:
-      return ['Auto', 'Royal', 'Draconic', 'Celestial', 'Mythic', 'Quantum'];
+      return ['Auto', 'Royal', 'Draconic', 'Celestial', 'Mythic', 'Quantum', 'Prismatic'];
     case Rarity.SECRET:
       return ['Auto', 'Glitch', 'Redacted'];
     default:

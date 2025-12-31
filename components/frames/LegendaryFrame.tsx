@@ -2,7 +2,7 @@
 import React from 'react';
 import { CardData, CardType } from '../../types';
 import { getTypeTheme } from '../../utils/cardHelpers';
-import { Crown, Gem, Flame, Sword, Sun, Feather, Infinity } from 'lucide-react';
+import { Crown, Gem, Flame, Sword, Sun, Feather, Infinity, Diamond, Stars } from 'lucide-react';
 
 interface FrameProps {
   data: CardData;
@@ -14,9 +14,11 @@ const LegendaryFrame: React.FC<FrameProps> = ({ data }) => {
 
   let activeVariant = variant;
   if (activeVariant === 'Auto') {
-    if ([CardType.LIGHT, CardType.NATURE].includes(data.type)) {
+    if ([CardType.LIGHT, CardType.COSMIC].includes(data.type)) {
+      activeVariant = 'Prismatic';
+    } else if ([CardType.NATURE, CardType.WATER].includes(data.type)) {
       activeVariant = 'Mythic';
-    } else if ([CardType.CYBER, CardType.ELECTRIC, CardType.COSMIC].includes(data.type)) {
+    } else if ([CardType.CYBER, CardType.ELECTRIC].includes(data.type)) {
       activeVariant = 'Quantum';
     } else if ([CardType.DRAGON, CardType.FIRE, CardType.DARK].includes(data.type)) {
       activeVariant = 'Draconic';
@@ -25,6 +27,42 @@ const LegendaryFrame: React.FC<FrameProps> = ({ data }) => {
     } else {
       activeVariant = 'Royal';
     }
+  }
+
+  // --- VARIANT: PRISMATIC (Rainbow/Holo) ---
+  if (activeVariant === 'Prismatic') {
+      return (
+          <>
+             {/* Rainbow Gradient Border */}
+             <div className="absolute inset-0 p-[6px] rounded-xl overflow-hidden">
+                 <div className="absolute inset-0 animate-[spin_4s_linear_infinite]" 
+                      style={{ background: 'conic-gradient(from 0deg, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000)' }} />
+                 <div className="absolute inset-[6px] bg-black rounded-lg" />
+             </div>
+
+             {/* Inner White Shine */}
+             <div className="absolute inset-[8px] border border-white/50 rounded-lg opacity-80" />
+             
+             {/* Diamond Accents */}
+             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-8 bg-white rotate-45 border-4 border-black flex items-center justify-center shadow-[0_0_20px_white]">
+                 <Diamond size={12} className="text-black fill-black" />
+             </div>
+             <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-8 h-8 bg-white rotate-45 border-4 border-black flex items-center justify-center shadow-[0_0_20px_white]">
+                 <Diamond size={12} className="text-black fill-black" />
+             </div>
+
+             {/* Sparkles */}
+             <div className="absolute top-4 left-4 text-white animate-pulse"><Stars size={20} /></div>
+             <div className="absolute bottom-4 right-4 text-white animate-pulse"><Stars size={20} /></div>
+
+             {/* Prismatic Text */}
+             <div className="absolute bottom-8 left-1/2 -translate-x-1/2">
+                 <span className="text-sm font-black italic tracking-widest uppercase text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-green-400 to-blue-400 drop-shadow-sm">
+                     ULTIMATE
+                 </span>
+             </div>
+          </>
+      );
   }
 
   // --- VARIANT: MYTHIC (High Fantasy) ---

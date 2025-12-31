@@ -2,7 +2,7 @@
 import React from 'react';
 import { CardData, CardType } from '../../types';
 import { getTypeTheme } from '../../utils/cardHelpers';
-import { Disc, Sparkles, Zap, Aperture, Ghost, Skull, CloudLightning } from 'lucide-react';
+import { Disc, Sparkles, Zap, Aperture, Ghost, Skull, CloudLightning, Settings, Gauge } from 'lucide-react';
 
 interface FrameProps {
   data: CardData;
@@ -14,17 +14,48 @@ const EpicFrame: React.FC<FrameProps> = ({ data }) => {
 
   let activeVariant = variant;
   if (activeVariant === 'Auto') {
-    if ([CardType.CYBER, CardType.ELECTRIC].includes(data.type)) {
+    if ([CardType.EARTH, CardType.FIRE].includes(data.type)) {
+      activeVariant = 'Steampunk';
+    } else if ([CardType.CYBER, CardType.ELECTRIC].includes(data.type)) {
       activeVariant = 'Neon';
     } else if ([CardType.DARK, CardType.DRAGON].includes(data.type)) {
       activeVariant = 'Gothic';
     } else if ([CardType.LIGHT, CardType.COSMIC].includes(data.type)) {
       activeVariant = 'Divine';
-    } else if (data.type === CardType.FIRE) {
-        activeVariant = 'Nightmare';
     } else {
       activeVariant = 'Organic';
     }
+  }
+
+  // --- VARIANT: STEAMPUNK (Industrial/Brass) ---
+  if (activeVariant === 'Steampunk') {
+      return (
+          <>
+             {/* Brass Pipes Border */}
+             <div className="absolute inset-2 border-[8px] border-amber-800/80 rounded-xl" 
+                  style={{ boxShadow: 'inset 0 0 10px rgba(0,0,0,0.8), 0 0 5px rgba(0,0,0,0.8)' }} />
+             
+             {/* Corner Gears */}
+             <div className="absolute -top-1 -left-1 text-amber-600 animate-[spin_10s_linear_infinite]"><Settings size={32} /></div>
+             <div className="absolute -bottom-1 -right-1 text-amber-600 animate-[spin_10s_linear_infinite_reverse]"><Settings size={32} /></div>
+
+             {/* Side Vents */}
+             <div className="absolute top-1/2 right-0 -translate-y-1/2 flex flex-col gap-1 p-1 bg-amber-950 border border-amber-700 rounded-l-md">
+                 <div className="w-1 h-8 bg-black/50 rounded-full" />
+                 <div className="w-1 h-8 bg-black/50 rounded-full" />
+             </div>
+
+             {/* Pressure Gauge */}
+             <div className="absolute bottom-8 left-4 text-amber-500/80">
+                 <Gauge size={24} />
+             </div>
+
+             {/* Nameplate */}
+             <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-amber-950 border-2 border-amber-600 px-4 py-1 rounded-sm shadow-lg">
+                 <span className="text-[10px] font-bold text-amber-400 uppercase tracking-widest font-serif">Aether-Drive</span>
+             </div>
+          </>
+      );
   }
 
   // --- VARIANT: NEON (Cyberpunk) ---

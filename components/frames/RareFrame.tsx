@@ -2,7 +2,7 @@
 import React from 'react';
 import { CardData, CardType } from '../../types';
 import { getTypeTheme } from '../../utils/cardHelpers';
-import { Crosshair, Activity, Shield, Triangle, Hexagon, Component } from 'lucide-react';
+import { Crosshair, Activity, Shield, Triangle, Hexagon, Component, Dna, Droplets } from 'lucide-react';
 
 interface FrameProps {
   data: CardData;
@@ -16,8 +16,10 @@ const RareFrame: React.FC<FrameProps> = ({ data }) => {
   if (activeVariant === 'Auto') {
     if ([CardType.CYBER, CardType.ELECTRIC].includes(data.type)) {
       activeVariant = 'Tech';
-    } else if ([CardType.ARCANE, CardType.DARK, CardType.DRAGON].includes(data.type)) {
+    } else if ([CardType.ARCANE, CardType.DRAGON].includes(data.type)) {
       activeVariant = 'Arcane';
+    } else if ([CardType.NATURE, CardType.DARK].includes(data.type)) {
+      activeVariant = 'Bio';
     } else if ([CardType.COSMIC, CardType.LIGHT].includes(data.type)) {
         activeVariant = 'Crystalline';
     } else if (data.type === CardType.EARTH) {
@@ -25,6 +27,33 @@ const RareFrame: React.FC<FrameProps> = ({ data }) => {
     } else {
       activeVariant = 'Elemental';
     }
+  }
+
+  // --- VARIANT: BIO (Organic/Toxic) ---
+  if (activeVariant === 'Bio') {
+      return (
+        <>
+            {/* Oozing Border (Clip Path) */}
+            <div className="absolute inset-0 border-[6px] border-emerald-900/80 rounded-xl" />
+            <div className="absolute top-0 left-0 w-full h-8 bg-emerald-900/80" style={{ clipPath: 'polygon(0 0, 100% 0, 95% 80%, 85% 60%, 75% 90%, 60% 50%, 40% 95%, 20% 60%, 10% 80%, 0 40%)'}} />
+            
+            {/* Floating Bubbles */}
+            <div className="absolute top-10 left-2 w-3 h-3 bg-emerald-500/50 rounded-full animate-bounce" />
+            <div className="absolute bottom-20 right-2 w-2 h-2 bg-emerald-500/50 rounded-full animate-bounce delay-100" />
+            <div className="absolute top-1/2 left-2 w-2 h-2 bg-emerald-500/50 rounded-full" />
+
+            {/* DNA Helix or Molecule */}
+            <div className="absolute bottom-4 right-4 text-emerald-500/60 rotate-45">
+                <Dna size={20} />
+            </div>
+
+            {/* Toxic Badge */}
+            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-1 bg-black/60 px-3 py-1 rounded-full border border-emerald-500/50">
+                <Droplets size={10} className="text-emerald-500" />
+                <span className="text-[9px] font-bold text-emerald-400 uppercase tracking-wider">HAZARD</span>
+            </div>
+        </>
+      );
   }
 
   // --- VARIANT: ARCANE (Magic Circle) ---

@@ -2,7 +2,7 @@
 import React from 'react';
 import { CardData, CardType } from '../../types';
 import { getTypeTheme } from '../../utils/cardHelpers';
-import { Box, Leaf, Cpu } from 'lucide-react';
+import { Box, Leaf, Cpu, Ruler, Grid } from 'lucide-react';
 
 interface FrameProps {
   data: CardData;
@@ -15,8 +15,10 @@ const CommonFrame: React.FC<FrameProps> = ({ data }) => {
   // Logic to determine variant if Auto
   let activeVariant = variant;
   if (activeVariant === 'Auto') {
-    if ([CardType.CYBER, CardType.ELECTRIC].includes(data.type)) {
-      activeVariant = 'Retro'; // Switch Cyber to Retro for fun variance
+    if (data.type === CardType.ELECTRIC) {
+       activeVariant = 'Blueprint';
+    } else if (data.type === CardType.CYBER) {
+       activeVariant = 'Retro'; 
     } else if ([CardType.NATURE, CardType.EARTH, CardType.WATER].includes(data.type)) {
       activeVariant = 'Nature';
     } else if ([CardType.ARCANE, CardType.COSMIC, CardType.FIRE, CardType.DRAGON].includes(data.type)) {
@@ -24,6 +26,36 @@ const CommonFrame: React.FC<FrameProps> = ({ data }) => {
     } else {
       activeVariant = 'Standard';
     }
+  }
+
+  // --- VARIANT: BLUEPRINT (Technical) ---
+  if (activeVariant === 'Blueprint') {
+      return (
+        <>
+           {/* Blueprint Grid Background */}
+           <div className="absolute inset-0 bg-blue-900/20 border-4 border-blue-500/50 rounded-xl overflow-hidden">
+                <div className="absolute inset-0 opacity-20" 
+                     style={{ backgroundImage: 'linear-gradient(#60a5fa 1px, transparent 1px), linear-gradient(90deg, #60a5fa 1px, transparent 1px)', backgroundSize: '20px 20px' }}>
+                </div>
+           </div>
+
+           {/* Dotted Guidelines */}
+           <div className="absolute top-8 left-0 w-full h-[1px] border-t border-dashed border-blue-400/40" />
+           <div className="absolute bottom-16 left-0 w-full h-[1px] border-t border-dashed border-blue-400/40" />
+           <div className="absolute top-0 left-8 h-full w-[1px] border-l border-dashed border-blue-400/40" />
+           <div className="absolute top-0 right-8 h-full w-[1px] border-l border-dashed border-blue-400/40" />
+
+           {/* Corner Markers */}
+           <div className="absolute top-2 left-2 text-blue-400/60"><Grid size={12} /></div>
+           <div className="absolute bottom-2 right-2 text-blue-400/60"><Grid size={12} /></div>
+
+           {/* Technical Footer */}
+           <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-blue-950/80 px-4 py-1 border border-blue-500/30 rounded-sm">
+                <Ruler size={10} className="text-blue-400" />
+                <span className="text-[9px] font-mono text-blue-300 tracking-widest uppercase">SCHEMATIC.V1</span>
+           </div>
+        </>
+      );
   }
 
   // --- VARIANT: RETRO (Pixel/8-bit) ---
